@@ -1,0 +1,2288 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STRYDE — Premium Footwear</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+/* ===== RESET & VARIABLES ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black: #0a0a0a;
+  --dark: #111111;
+  --dark2: #1a1a1a;
+  --gray: #2a2a2a;
+  --border: #2f2f2f;
+  --mid: #555;
+  --light: #aaa;
+  --lighter: #ccc;
+  --white: #f5f5f5;
+  --accent: #e8ff3a;
+  --accent-dark: #c8de20;
+  --red: #ff3b3b;
+  --radius: 4px;
+  --radius-lg: 12px;
+  --shadow: 0 8px 32px rgba(0,0,0,0.5);
+  --transition: 0.25s cubic-bezier(.4,0,.2,1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Barlow', sans-serif;
+  font-weight: 400;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; font-family: inherit; }
+img { max-width: 100%; display: block; }
+ul { list-style: none; }
+
+/* ===== UTILITY ===== */
+.hidden { display: none !important; }
+.page { display: none; min-height: 100vh; }
+.page.active { display: block; }
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--dark); }
+::-webkit-scrollbar-thumb { background: var(--gray); border-radius: 3px; }
+
+/* ===== NAVBAR ===== */
+#navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: rgba(10,10,10,0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  height: 64px;
+  display: flex;
+  align-items: center;
+  padding: 0 5%;
+  gap: 40px;
+}
+
+.nav-logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 26px;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  flex: 1;
+}
+
+.nav-links a {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--light);
+  transition: color var(--transition);
+  cursor: pointer;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--white); }
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+}
+
+.nav-cart-btn {
+  position: relative;
+  background: none;
+  border: none;
+  color: var(--white);
+  font-size: 18px;
+  padding: 6px;
+  transition: color var(--transition);
+  cursor: pointer;
+}
+.nav-cart-btn:hover { color: var(--accent); }
+
+.cart-badge {
+  position: absolute;
+  top: -2px; right: -4px;
+  background: var(--accent);
+  color: var(--black);
+  font-size: 10px;
+  font-weight: 700;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.btn-nav {
+  padding: 8px 18px;
+  border-radius: var(--radius);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid var(--border);
+  background: none;
+  color: var(--lighter);
+  transition: all var(--transition);
+  cursor: pointer;
+}
+.btn-nav:hover { border-color: var(--accent); color: var(--accent); }
+
+.btn-nav.primary {
+  background: var(--accent);
+  color: var(--black);
+  border-color: var(--accent);
+}
+.btn-nav.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+
+.btn-logout {
+  padding: 8px 18px;
+  border-radius: var(--radius);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid var(--border);
+  background: none;
+  color: var(--light);
+  transition: all var(--transition);
+  cursor: pointer;
+}
+.btn-logout:hover { border-color: var(--red); color: var(--red); }
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+}
+.hamburger span {
+  width: 22px; height: 2px;
+  background: var(--white);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 64px; left: 0; right: 0;
+  background: var(--dark);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 5%;
+  flex-direction: column;
+  gap: 16px;
+  z-index: 999;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--light);
+  cursor: pointer;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.mobile-menu a:last-child { border-bottom: none; }
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.btn-primary {
+  background: var(--accent);
+  color: var(--black);
+}
+.btn-primary:hover {
+  background: var(--accent-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(232,255,58,0.3);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--white);
+  border: 2px solid var(--white);
+}
+.btn-outline:hover {
+  background: var(--white);
+  color: var(--black);
+}
+.btn-dark {
+  background: var(--dark2);
+  color: var(--white);
+  border: 1px solid var(--border);
+}
+.btn-dark:hover { background: var(--gray); border-color: var(--mid); }
+
+/* ===== HOME PAGE ===== */
+#page-home { padding-top: 0; }
+
+/* Hero */
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 120px 5% 80px;
+  overflow: hidden;
+  background: var(--dark);
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 50%, rgba(232,255,58,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 20% 80%, rgba(232,255,58,0.04) 0%, transparent 60%);
+}
+
+.hero-grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 620px;
+}
+
+.hero-eyebrow {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 32px; height: 2px;
+  background: var(--accent);
+}
+
+.hero-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(64px, 10vw, 120px);
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+
+.hero-title .line2 { color: var(--accent); }
+
+.hero-desc {
+  font-size: 16px;
+  color: var(--light);
+  line-height: 1.7;
+  max-width: 420px;
+  margin-bottom: 40px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.hero-stats {
+  position: absolute;
+  bottom: 48px;
+  right: 5%;
+  display: flex;
+  gap: 48px;
+  z-index: 2;
+}
+
+.hero-stat-value {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 42px;
+  font-weight: 900;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.hero-stat-label {
+  font-size: 12px;
+  color: var(--mid);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 4px;
+}
+
+.hero-badge {
+  position: absolute;
+  top: 120px; right: 5%;
+  width: 120px; height: 120px;
+  background: var(--accent);
+  border-radius: 50%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  z-index: 2;
+  animation: spin-slow 20s linear infinite;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.hero-badge-inner {
+  animation: spin-slow 20s linear infinite reverse;
+  display: flex; flex-direction: column; align-items: center;
+}
+
+.hero-badge-value {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--black);
+  line-height: 1;
+}
+.hero-badge-text {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--black);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Section layout */
+.section { padding: 80px 5%; }
+.section-sm { padding: 48px 5%; }
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 48px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.section-tag {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+/* Featured / product grid */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+/* Product Card */
+.product-card {
+  background: var(--dark2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+  cursor: pointer;
+  position: relative;
+  group: true;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(232,255,58,0.3);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+}
+
+.product-img-wrap {
+  position: relative;
+  background: linear-gradient(135deg, #1a1a1a 0%, #222 100%);
+  height: 220px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-img-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.product-card:hover .product-img-wrap img { transform: scale(1.05); }
+
+.product-badge {
+  position: absolute;
+  top: 12px; left: 12px;
+  padding: 4px 10px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.badge-new { background: var(--accent); color: var(--black); }
+.badge-sale { background: var(--red); color: #fff; }
+.badge-hot { background: #ff6b35; color: #fff; }
+
+.product-wishlist {
+  position: absolute;
+  top: 12px; right: 12px;
+  background: rgba(0,0,0,0.5);
+  border: none;
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--light);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all var(--transition);
+  backdrop-filter: blur(4px);
+}
+.product-wishlist:hover { background: var(--red); color: #fff; }
+
+.product-info {
+  padding: 18px 20px 20px;
+}
+
+.product-category {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mid);
+  margin-bottom: 6px;
+}
+
+.product-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+
+.product-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.stars { color: var(--accent); font-size: 13px; }
+.rating-count { font-size: 12px; color: var(--mid); }
+
+.product-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.product-price {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--white);
+}
+
+.product-price-old {
+  font-size: 14px;
+  color: var(--mid);
+  text-decoration: line-through;
+  margin-left: 6px;
+  font-weight: 400;
+}
+
+.btn-add-cart {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  background: var(--accent);
+  color: var(--black);
+  border: none;
+  border-radius: var(--radius);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.btn-add-cart:hover { background: var(--accent-dark); transform: scale(1.03); }
+
+/* Categories strip */
+.categories-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 0;
+}
+
+.cat-card {
+  position: relative;
+  height: 200px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid var(--border);
+}
+
+.cat-bg {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.4s ease;
+}
+.cat-card:hover .cat-bg { transform: scale(1.05); }
+
+.cat-bg-running { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); }
+.cat-bg-casual { background: linear-gradient(135deg, #1a1a1a 0%, #2d1b00 50%, #3d2400 100%); }
+.cat-bg-sports { background: linear-gradient(135deg, #0a1a0a 0%, #0d2b0d 50%, #0f3b0f 100%); }
+
+.cat-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
+}
+
+.cat-content {
+  position: absolute;
+  bottom: 20px; left: 20px;
+  z-index: 2;
+}
+
+.cat-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 24px;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.cat-count {
+  font-size: 12px;
+  color: var(--light);
+  margin-top: 2px;
+}
+
+.cat-icon {
+  position: absolute;
+  top: 20px; right: 20px;
+  font-size: 36px;
+  z-index: 2;
+  opacity: 0.4;
+}
+
+/* Promo banner */
+.promo-banner {
+  margin: 0 5%;
+  background: var(--accent);
+  border-radius: var(--radius-lg);
+  padding: 48px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  overflow: hidden;
+  position: relative;
+}
+
+.promo-banner::after {
+  content: 'SALE';
+  position: absolute;
+  right: -20px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 180px;
+  font-weight: 900;
+  color: rgba(0,0,0,0.06);
+  line-height: 1;
+}
+
+.promo-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--black);
+  line-height: 1;
+}
+
+.promo-sub { color: rgba(0,0,0,0.6); font-size: 15px; margin-top: 8px; }
+
+/* ===== SHOP PAGE ===== */
+#page-shop { padding-top: 64px; }
+
+.shop-header {
+  padding: 48px 5% 32px;
+  background: var(--dark);
+  border-bottom: 1px solid var(--border);
+}
+
+.shop-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 900;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.shop-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 10px 20px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--border);
+  background: none;
+  color: var(--light);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.filter-btn:hover { border-color: var(--lighter); color: var(--white); }
+.filter-btn.active {
+  background: var(--accent);
+  color: var(--black);
+  border-color: var(--accent);
+}
+
+.sort-select {
+  padding: 10px 16px;
+  background: var(--dark2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--light);
+  font-family: 'Barlow', sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  margin-left: auto;
+  outline: none;
+}
+.sort-select:focus { border-color: var(--accent); }
+
+.shop-body { padding: 40px 5%; }
+
+.shop-results {
+  font-size: 13px;
+  color: var(--mid);
+  margin-bottom: 24px;
+}
+
+/* ===== PRODUCT DETAIL PAGE ===== */
+#page-detail { padding-top: 64px; }
+
+.detail-container {
+  padding: 48px 5%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.detail-img-main {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  background: var(--dark2);
+  border: 1px solid var(--border);
+}
+
+.detail-img-thumbs {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.thumb {
+  width: 72px; height: 72px;
+  border-radius: var(--radius);
+  object-fit: cover;
+  border: 2px solid var(--border);
+  cursor: pointer;
+  transition: border-color var(--transition);
+}
+.thumb:hover, .thumb.active { border-color: var(--accent); }
+
+.detail-info { padding-top: 8px; }
+
+.detail-cat {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.detail-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.detail-rating {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.detail-price-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.detail-price {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 48px;
+  font-weight: 900;
+  color: var(--accent);
+}
+
+.detail-price-old {
+  font-size: 22px;
+  color: var(--mid);
+  text-decoration: line-through;
+}
+
+.detail-desc {
+  color: var(--light);
+  line-height: 1.8;
+  font-size: 15px;
+  margin-bottom: 28px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+.detail-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mid);
+  margin-bottom: 12px;
+}
+
+.sizes-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.size-btn {
+  width: 52px; height: 44px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: none;
+  color: var(--lighter);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.size-btn:hover { border-color: var(--lighter); color: var(--white); }
+.size-btn.active { background: var(--accent); color: var(--black); border-color: var(--accent); }
+.size-btn.unavailable { opacity: 0.3; cursor: not-allowed; text-decoration: line-through; }
+
+.detail-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ===== CART PAGE ===== */
+#page-cart { padding-top: 64px; }
+
+.cart-container {
+  padding: 48px 5%;
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.cart-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 42px;
+  font-weight: 900;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+}
+
+.cart-item {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding: 24px;
+  background: var(--dark2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  margin-bottom: 16px;
+  transition: border-color var(--transition);
+}
+.cart-item:hover { border-color: var(--gray); }
+
+.cart-item-img {
+  width: 90px; height: 90px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background: var(--gray);
+  flex-shrink: 0;
+}
+
+.cart-item-info { flex: 1; }
+
+.cart-item-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.cart-item-meta {
+  font-size: 13px;
+  color: var(--mid);
+  margin-bottom: 14px;
+}
+
+.cart-item-bottom {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.qty-control {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.qty-btn {
+  width: 34px; height: 34px;
+  background: var(--dark);
+  border: none;
+  color: var(--white);
+  font-size: 16px;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+.qty-btn:hover { background: var(--gray); }
+
+.qty-val {
+  width: 38px; height: 34px;
+  background: var(--dark2);
+  border: none;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  color: var(--white);
+  font-family: 'Barlow', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  outline: none;
+}
+
+.cart-item-price {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--white);
+  margin-left: auto;
+}
+
+.btn-remove {
+  background: none;
+  border: none;
+  color: var(--mid);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px;
+  transition: color var(--transition);
+}
+.btn-remove:hover { color: var(--red); }
+
+/* Order summary */
+.order-summary {
+  background: var(--dark2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  position: sticky;
+  top: 84px;
+}
+
+.summary-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  font-size: 14px;
+  color: var(--light);
+}
+
+.summary-row.total {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  margin-top: 8px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--white);
+}
+
+.summary-row.total span:last-child { color: var(--accent); }
+
+.promo-input-wrap {
+  display: flex;
+  gap: 8px;
+  margin: 20px 0;
+}
+.promo-input {
+  flex: 1;
+  padding: 10px 14px;
+  background: var(--dark);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--white);
+  font-family: 'Barlow', sans-serif;
+  font-size: 13px;
+  outline: none;
+}
+.promo-input:focus { border-color: var(--accent); }
+
+.cart-empty {
+  text-align: center;
+  padding: 80px 20px;
+  grid-column: 1 / -1;
+}
+.cart-empty-icon { font-size: 64px; color: var(--gray); margin-bottom: 24px; }
+.cart-empty h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.cart-empty p { color: var(--mid); margin-bottom: 28px; }
+
+/* ===== AUTH PAGES ===== */
+#page-login, #page-register { padding-top: 64px; }
+
+.auth-container {
+  min-height: calc(100vh - 64px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 50%, rgba(232,255,58,0.04) 0%, transparent 70%),
+    var(--dark);
+}
+
+.auth-card {
+  background: var(--dark2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 48px 40px;
+  width: 100%;
+  max-width: 440px;
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--accent);
+}
+
+.auth-logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--accent);
+  text-align: center;
+  margin-bottom: 8px;
+  letter-spacing: 0.05em;
+}
+
+.auth-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+  text-align: center;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.auth-sub {
+  text-align: center;
+  color: var(--mid);
+  font-size: 14px;
+  margin-bottom: 36px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--light);
+  margin-bottom: 8px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--dark);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--white);
+  font-family: 'Barlow', sans-serif;
+  font-size: 15px;
+  outline: none;
+  transition: border-color var(--transition);
+}
+.form-input:focus { border-color: var(--accent); }
+.form-input::placeholder { color: var(--gray); }
+
+.form-input.error { border-color: var(--red); }
+
+.error-msg {
+  background: rgba(255,59,59,0.1);
+  border: 1px solid rgba(255,59,59,0.3);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  color: #ff7b7b;
+  font-size: 13px;
+  margin-bottom: 20px;
+  display: none;
+}
+.error-msg.show { display: block; }
+
+.success-msg {
+  background: rgba(232,255,58,0.08);
+  border: 1px solid rgba(232,255,58,0.3);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  color: var(--accent);
+  font-size: 13px;
+  margin-bottom: 20px;
+  display: none;
+}
+.success-msg.show { display: block; }
+
+.auth-link {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 14px;
+  color: var(--mid);
+}
+.auth-link a {
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 600;
+}
+.auth-link a:hover { text-decoration: underline; }
+
+/* ===== TOAST ===== */
+.toast-container {
+  position: fixed;
+  bottom: 24px; right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toast {
+  background: var(--dark2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  font-size: 14px;
+  color: var(--white);
+  min-width: 260px;
+  max-width: 340px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: var(--shadow);
+  animation: slideIn 0.3s ease;
+}
+
+.toast.error { border-left-color: var(--red); }
+
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideOut {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(100%); opacity: 0; }
+}
+
+.toast.out { animation: slideOut 0.3s ease forwards; }
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--dark);
+  border-top: 1px solid var(--border);
+  padding: 64px 5% 32px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 48px;
+}
+
+.footer-logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--accent);
+  margin-bottom: 16px;
+  letter-spacing: 0.05em;
+}
+
+.footer-desc {
+  color: var(--mid);
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 280px;
+  margin-bottom: 24px;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 12px;
+}
+
+.social-btn {
+  width: 38px; height: 38px;
+  background: var(--gray);
+  border: none;
+  border-radius: var(--radius);
+  color: var(--light);
+  font-size: 15px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--transition);
+}
+.social-btn:hover { background: var(--accent); color: var(--black); }
+
+.footer-heading {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 20px;
+  color: var(--white);
+}
+
+.footer-links { display: flex; flex-direction: column; gap: 10px; }
+.footer-links a {
+  font-size: 14px;
+  color: var(--mid);
+  cursor: pointer;
+  transition: color var(--transition);
+}
+.footer-links a:hover { color: var(--accent); }
+
+.footer-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--mid);
+  margin-bottom: 10px;
+}
+.footer-contact-item i { color: var(--accent); margin-top: 2px; flex-shrink: 0; }
+
+.footer-bottom {
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-copy { font-size: 13px; color: var(--mid); }
+
+/* ===== CHECKOUT SUCCESS ===== */
+.checkout-success {
+  text-align: center;
+  padding: 80px 20px;
+}
+.success-icon { font-size: 72px; color: var(--accent); margin-bottom: 24px; }
+.success-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 48px;
+  font-weight: 900;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.success-sub { color: var(--light); font-size: 16px; margin-bottom: 32px; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 960px) {
+  .detail-container { grid-template-columns: 1fr; gap: 40px; }
+  .cart-container { grid-template-columns: 1fr; }
+  .order-summary { position: static; }
+  .hero-stats { display: none; }
+  .hero-badge { display: none; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+}
+
+@media (max-width: 700px) {
+  .nav-links, .nav-right { display: none; }
+  .hamburger { display: flex; margin-left: auto; }
+  .categories-strip { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .promo-banner { flex-direction: column; text-align: center; }
+  .hero-actions { flex-direction: column; }
+}
+
+@media (max-width: 480px) {
+  .auth-card { padding: 32px 24px; }
+}
+
+/* page fade */
+.page { animation: pageFade 0.2s ease; }
+@keyframes pageFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar">
+  <div class="nav-logo" onclick="navigate('home')">STRYDE</div>
+  <div class="nav-links">
+    <a onclick="navigate('home')" id="nav-home">Home</a>
+    <a onclick="navigate('shop')" id="nav-shop">Shop</a>
+  </div>
+  <div class="nav-right" id="nav-auth-area">
+    <!-- injected by JS -->
+  </div>
+  <button class="nav-cart-btn" onclick="navigate('cart')" title="Cart">
+    <i class="fas fa-shopping-bag"></i>
+    <span class="cart-badge" id="cart-badge">0</span>
+  </button>
+  <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <a onclick="navigate('home'); closeMobileMenu()">Home</a>
+  <a onclick="navigate('shop'); closeMobileMenu()">Shop</a>
+  <a onclick="navigate('cart'); closeMobileMenu()">Cart</a>
+  <a id="mobile-auth-link" onclick="navigate('login'); closeMobileMenu()">Login / Register</a>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- ===== HOME PAGE ===== -->
+<div id="page-home" class="page active">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">New Collection 2025</div>
+      <h1 class="hero-title">
+        <span class="line1">Premium</span><br>
+        <span class="line2">Shoe</span><br>
+        <span class="line1">Store</span>
+      </h1>
+      <p class="hero-desc">Engineered for performance. Designed for life. Discover footwear that moves with you through every moment.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="navigate('shop')">
+          <i class="fas fa-arrow-right"></i> Shop Now
+        </button>
+        <button class="btn btn-outline" onclick="document.getElementById('featured').scrollIntoView({behavior:'smooth'})">
+          View Featured
+        </button>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-value">500+</div>
+        <div class="hero-stat-label">Styles</div>
+      </div>
+      <div>
+        <div class="hero-stat-value">50K+</div>
+        <div class="hero-stat-label">Customers</div>
+      </div>
+      <div>
+        <div class="hero-stat-value">4.9★</div>
+        <div class="hero-stat-label">Rating</div>
+      </div>
+    </div>
+    <div class="hero-badge">
+      <div class="hero-badge-inner">
+        <div class="hero-badge-value">30%</div>
+        <div class="hero-badge-text">OFF</div>
+        <div class="hero-badge-text">SALE</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="section">
+    <div class="section-header">
+      <div>
+        <div class="section-tag">Browse by</div>
+        <h2 class="section-title">Categories</h2>
+      </div>
+    </div>
+    <div class="categories-strip">
+      <div class="cat-card" onclick="filterAndNavigate('Running')">
+        <div class="cat-bg cat-bg-running"></div>
+        <div class="cat-overlay"></div>
+        <div class="cat-icon">🏃</div>
+        <div class="cat-content">
+          <div class="cat-label">Running</div>
+          <div class="cat-count">12 styles</div>
+        </div>
+      </div>
+      <div class="cat-card" onclick="filterAndNavigate('Casual')">
+        <div class="cat-bg cat-bg-casual"></div>
+        <div class="cat-overlay"></div>
+        <div class="cat-icon">👟</div>
+        <div class="cat-content">
+          <div class="cat-label">Casual</div>
+          <div class="cat-count">18 styles</div>
+        </div>
+      </div>
+      <div class="cat-card" onclick="filterAndNavigate('Sports')">
+        <div class="cat-bg cat-bg-sports"></div>
+        <div class="cat-overlay"></div>
+        <div class="cat-icon">⚽</div>
+        <div class="cat-content">
+          <div class="cat-label">Sports</div>
+          <div class="cat-count">9 styles</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="section" id="featured">
+    <div class="section-header">
+      <div>
+        <div class="section-tag">Hand-picked</div>
+        <h2 class="section-title">Featured Products</h2>
+      </div>
+      <button class="btn btn-dark" onclick="navigate('shop')">View All <i class="fas fa-arrow-right"></i></button>
+    </div>
+    <div class="products-grid" id="featured-grid"></div>
+  </section>
+
+  <!-- Promo Banner -->
+  <div class="promo-banner">
+    <div>
+      <div class="promo-title">End of Season<br>Clearance Sale</div>
+      <div class="promo-sub">Up to 50% off on selected styles. Limited time only.</div>
+    </div>
+    <button class="btn btn-outline" onclick="navigate('shop')">Shop Sale <i class="fas fa-tag"></i></button>
+  </div>
+
+  <!-- Footer gap -->
+  <div style="height:80px"></div>
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">STRYDE</div>
+        <p class="footer-desc">Premium footwear for every stride. Engineered for performance, designed for life.</p>
+        <div class="footer-socials">
+          <button class="social-btn"><i class="fab fa-instagram"></i></button>
+          <button class="social-btn"><i class="fab fa-twitter"></i></button>
+          <button class="social-btn"><i class="fab fa-facebook"></i></button>
+          <button class="social-btn"><i class="fab fa-youtube"></i></button>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Shop</div>
+        <div class="footer-links">
+          <a onclick="filterAndNavigate('Running')">Running</a>
+          <a onclick="filterAndNavigate('Casual')">Casual</a>
+          <a onclick="filterAndNavigate('Sports')">Sports</a>
+          <a onclick="navigate('shop')">New Arrivals</a>
+          <a onclick="navigate('shop')">Sale</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Help</div>
+        <div class="footer-links">
+          <a>Size Guide</a>
+          <a>Returns</a>
+          <a>Shipping Info</a>
+          <a>Track Order</a>
+          <a>FAQs</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Contact</div>
+        <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i>123 Stryde Ave, New York, NY 10001</div>
+        <div class="footer-contact-item"><i class="fas fa-phone"></i>+1 (800) 555-0123</div>
+        <div class="footer-contact-item"><i class="fas fa-envelope"></i>hello@stryde.com</div>
+        <div class="footer-contact-item"><i class="fas fa-clock"></i>Mon–Fri, 9am–6pm EST</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 STRYDE. All rights reserved.</div>
+      <div style="display:flex;gap:20px;font-size:13px;color:var(--mid);">
+        <a style="cursor:pointer">Privacy Policy</a>
+        <a style="cursor:pointer">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ===== SHOP PAGE ===== -->
+<div id="page-shop" class="page">
+  <div class="shop-header">
+    <h1 class="shop-title">Shop All Shoes</h1>
+    <div class="shop-controls">
+      <button class="filter-btn active" onclick="setFilter('All', this)">All</button>
+      <button class="filter-btn" onclick="setFilter('Running', this)">🏃 Running</button>
+      <button class="filter-btn" onclick="setFilter('Casual', this)">👟 Casual</button>
+      <button class="filter-btn" onclick="setFilter('Sports', this)">⚽ Sports</button>
+      <select class="sort-select" id="sort-select" onchange="renderShop()">
+        <option value="featured">Sort: Featured</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="rating">Top Rated</option>
+      </select>
+    </div>
+  </div>
+  <div class="shop-body">
+    <div class="shop-results" id="shop-results">Showing 12 products</div>
+    <div class="products-grid" id="shop-grid"></div>
+  </div>
+</div>
+
+<!-- ===== PRODUCT DETAIL PAGE ===== -->
+<div id="page-detail" class="page">
+  <div class="detail-container">
+    <div>
+      <img id="detail-main-img" class="detail-img-main" src="" alt="">
+      <div class="detail-img-thumbs" id="detail-thumbs"></div>
+    </div>
+    <div class="detail-info">
+      <div class="detail-cat" id="detail-cat"></div>
+      <h1 class="detail-name" id="detail-name"></h1>
+      <div class="detail-rating">
+        <div class="stars" id="detail-stars"></div>
+        <span style="font-size:14px;color:var(--mid)" id="detail-rating-count"></span>
+      </div>
+      <div class="detail-price-wrap">
+        <div class="detail-price" id="detail-price"></div>
+        <div class="detail-price-old" id="detail-price-old"></div>
+      </div>
+      <p class="detail-desc" id="detail-desc"></p>
+      <div class="detail-label">Select Size</div>
+      <div class="sizes-grid" id="sizes-grid"></div>
+      <div class="detail-actions">
+        <button class="btn btn-primary" id="detail-add-cart-btn" onclick="addDetailToCart()">
+          <i class="fas fa-shopping-bag"></i> Add to Cart
+        </button>
+        <button class="btn btn-dark"><i class="fas fa-heart"></i></button>
+      </div>
+    </div>
+  </div>
+  <section class="section">
+    <div class="section-header">
+      <div>
+        <div class="section-tag">You may also like</div>
+        <h2 class="section-title">Related Products</h2>
+      </div>
+    </div>
+    <div class="products-grid" id="related-grid"></div>
+  </section>
+</div>
+
+<!-- ===== CART PAGE ===== -->
+<div id="page-cart" class="page">
+  <div class="cart-container" id="cart-container">
+    <!-- injected by JS -->
+  </div>
+</div>
+
+<!-- ===== LOGIN PAGE ===== -->
+<div id="page-login" class="page">
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-logo">STRYDE</div>
+      <div class="auth-title">Welcome Back</div>
+      <div class="auth-sub">Sign in to your account</div>
+      <div class="error-msg" id="login-error"></div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-input" id="login-email" placeholder="you@example.com" autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-input" id="login-password" placeholder="Enter your password" autocomplete="current-password">
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px;" onclick="handleLogin()">
+        Sign In <i class="fas fa-arrow-right"></i>
+      </button>
+      <div class="auth-link">Don't have an account? <a onclick="navigate('register')">Create one</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== REGISTER PAGE ===== -->
+<div id="page-register" class="page">
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-logo">STRYDE</div>
+      <div class="auth-title">Create Account</div>
+      <div class="auth-sub">Join the STRYDE family</div>
+      <div class="error-msg" id="register-error"></div>
+      <div class="success-msg" id="register-success"></div>
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <input type="text" class="form-input" id="reg-name" placeholder="John Doe" autocomplete="name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-input" id="reg-email" placeholder="you@example.com" autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-input" id="reg-password" placeholder="Min. 6 characters" autocomplete="new-password">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Confirm Password</label>
+        <input type="password" class="form-input" id="reg-confirm" placeholder="Repeat password" autocomplete="new-password">
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px;" onclick="handleRegister()">
+        Create Account <i class="fas fa-user-plus"></i>
+      </button>
+      <div class="auth-link">Already have an account? <a onclick="navigate('login')">Sign in</a></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== DATA =====
+const PRODUCTS = [
+  {
+    id: 1, name: "AirStride Pro", category: "Running", price: 149, oldPrice: 199,
+    rating: 4.8, reviews: 342,
+    badge: "new",
+    img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80",
+    imgs: [
+      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80",
+      "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=600&q=80",
+      "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=600&q=80"
+    ],
+    desc: "Engineered for serious runners, the AirStride Pro features responsive foam cushioning, breathable mesh upper, and a carbon-fiber plate for maximum energy return. Race day ready.",
+    sizes: [7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 12],
+    unavailableSizes: [7.5, 11]
+  },
+  {
+    id: 2, name: "UrbanStep 3", category: "Casual", price: 89, oldPrice: null,
+    rating: 4.6, reviews: 218,
+    badge: null,
+    img: "https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?w=600&q=80",
+    imgs: [
+      "https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?w=600&q=80",
+      "https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=600&q=80"
+    ],
+    desc: "The UrbanStep 3 blends street-ready style with all-day comfort. Premium leather upper meets a cushioned footbed for long city days. Your everyday essential.",
+    sizes: [6, 7, 8, 9, 10, 11, 12],
+    unavailableSizes: []
+  },
+  {
+    id: 3, name: "PowerKick Elite", category: "Sports", price: 129, oldPrice: 159,
+    rating: 4.7, reviews: 504,
+    badge: "hot",
+    img: "https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?w=600&q=80",
+    imgs: [
+      "https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?w=600&q=80",
+      "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=600&q=80"
+    ],
+    desc: "Dominate every sport with the PowerKick Elite. Multi-directional traction outsole, locked-down fit system, and impact-absorbing midsole keep you ahead of the competition.",
+    sizes: [7, 8, 9, 9.5, 10, 10.5, 11, 12],
+    unavailableSizes: [7]
+  },
+  {
+    id: 4, name: "CloudWalk Lite", category: "Casual", price: 69, oldPrice: 99,
+    rating: 4.5, reviews: 176,
+    badge: "sale",
+    img: "https://images.unsplash.com/photo-1494496195158-c3bc7f6ee02f?w=600&q=80",
+    imgs: [
+      "https://images.unsplash.com/photo-1494496195158-c3bc7f6ee02f?w=600&q=80"
+    ],
+    desc: "Weightless comfort for endless exploration. The CloudWalk Lite features a zero-gravity foam sole and a knit upper that molds perfectly to your foot.",
+    sizes: [6, 6.5, 7, 7.5, 8, 8.5, 9, 10, 11],
+    unavailableSizes: [6.5]
+  },
+  {
+    id: 5, name: "SprintX Carbon", category: "Running", price: 219, oldPrice: null,
+    rating: 4.9, reviews: 89,
+    badge: "new",
+    img: "https://images.unsplash.com/photo-1539185441755-769473a23570?w=600&q=80",
+    imgs: [
+      "https://images.unsplash.com/photo-1539185441755-769473a23570?w=600&q=80",
+      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80"
+    ],
+    desc: "Our fastest shoe yet. The SprintX Carbon uses cutting-edge carbon-fiber propulsion technology to shave seconds off your personal best. Race-legal, performance-first.",
+    sizes: [7, 8, 9, 10, 11, 12],
+    unavailableSizes: []
+  },
+  {
+    id: 6, name: "TrailBlazer GTX", category: "Running", price: 159, oldPrice: 179,
+    rating: 4.7, reviews: 267,
+    badge: null,
+    img: "https://images.unsplash.com/photo-1518894781321-630e638d0742?w=600&q=80",
+    imgs: [
+      "https://images.unsplash.com/photo-1518894781321-630e638d0742?w=600&q=80"
+    ],
+    desc: "Waterproof Gore-Tex membrane, aggressive lug outsole, and rock-plate protection. The TrailBlazer GTX handles everything from muddy trails to mountain ridges.",
+    sizes: [7, 7.5, 8, 8.5, 9, 9.5, 10, 11],
+    unavailableSizes: [7.5]
+  },
+  {
+    id: 7, name: "Retro Court Low", category: "Casual", price: 99, oldPrice: null,
+    rating: 4.4, reviews: 388,
+    badge: null,
+    img: "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?w=600&q=80",
+    imgs: [
+      "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?w=600&q=80"
+    ],
+    desc: "Inspired by classic court silhouettes, the Retro Court Low brings old-school cool into the modern era. Clean lines, premium suede, and a vulcanized sole.",
+    sizes: [6, 7, 8, 9, 10, 11, 12, 13],
+    unavailableSizes: [13]
+  },
+  {
+    id: 8, name: "GridFlex Trainer", category: "Sports", price: 109, oldPrice: 139,
+    rating: 4.6, reviews: 451,
+    badge: "sale",
+    img: "https://images.unsplash.com/photo-1519744792095-2f2205e87b6f?w=600&q=80",
+    imgs: [
+      "https://images.unsplash.com/photo-1519744792095-2f2205e87b6f?w=600&q=80"
+    ],
+    desc: "Versatile cross-training shoe built for the gym and beyond. Lateral stability cage, flexible forefoot, and no-sew upper construction for a seamless fit.",
+    sizes: [7, 8, 8.5, 9, 9.5, 10, 10.5, 11],
+    unavailableSizes: []
+  },
+  {
+    id: 9, name: "SlipOn Essential", category: "Casual", price: 55, oldPrice: null,
+    rating: 4.3, reviews: 502,
+    badge: null,
+    img: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=600&q=80",
+    imgs: [
+      "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=600&q=80"
+    ],
+    desc: "On in seconds, comfortable all day. The SlipOn Essential is your go-to for quick errands, travel, and casual outings. Machine washable and endlessly versatile.",
+    sizes: [6, 7, 8, 9, 10, 11],
+    unavailableSizes: []
+  },
+  {
+    id: 10, name: "FusionRun V2", category: "Running", price: 135, oldPrice: 155,
+    rating: 4.8, reviews: 198,
+    badge: null,
+    img: "https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=600&q=80",
+    imgs: [
+      "https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=600&q=80"
+    ],
+    desc: "The FusionRun V2 is the daily-trainer benchmark. Plush cushioning, adaptive fit, and durable outsole rubber that goes the distance mile after mile.",
+    sizes: [7, 7.5, 8, 8.5, 9, 9.5, 10, 11, 12],
+    unavailableSizes: []
+  },
+  {
+    id: 11, name: "HoopKing Pro", category: "Sports", price: 145, oldPrice: null,
+    rating: 4.7, reviews: 321,
+    badge: "hot",
+    img: "https://images.unsplash.com/photo-1552346154-21d32810aba3?w=600&q=80",
+    imgs: [
+      "https://images.unsplash.com/photo-1552346154-21d32810aba3?w=600&q=80"
+    ],
+    desc: "Dominate the court with the HoopKing Pro. High-ankle support collar, herringbone traction pattern, and responsive React foam cushioning for explosive plays.",
+    sizes: [8, 9, 9.5, 10, 10.5, 11, 12, 13],
+    unavailableSizes: [13]
+  },
+  {
+    id: 12, name: "Heritage Canvas", category: "Casual", price: 45, oldPrice: null,
+    rating: 4.2, reviews: 735,
+    badge: null,
+    img: "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=600&q=80",
+    imgs: [
+      "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=600&q=80"
+    ],
+    desc: "An icon reborn. The Heritage Canvas keeps it classic with premium cotton canvas, metal eyelets, and a timeless vulcanized sole. Simple, honest, essential.",
+    sizes: [5, 6, 7, 8, 9, 10, 11, 12],
+    unavailableSizes: []
+  },
+];
+
+// ===== STATE =====
+let currentFilter = 'All';
+let currentDetailId = null;
+let selectedSize = null;
+let mobileMenuOpen = false;
+
+// ===== LOCALSTORAGE HELPERS =====
+const getCart = () => JSON.parse(localStorage.getItem('stryde_cart') || '[]');
+const setCart = (c) => localStorage.setItem('stryde_cart', JSON.stringify(c));
+const getUser = () => JSON.parse(localStorage.getItem('stryde_user') || 'null');
+const getUsers = () => JSON.parse(localStorage.getItem('stryde_users') || '[]');
+
+// ===== CART FUNCTIONS =====
+function addToCart(productId) {
+  const product = PRODUCTS.find(p => p.id === productId);
+  if (!product) return;
+  const cart = getCart();
+  const existing = cart.find(i => i.id === productId && i.size === 'One Size');
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({ id: productId, size: 'One Size', qty: 1 });
+  }
+  setCart(cart);
+  updateCartBadge();
+  showToast(`${product.name} added to cart! 🛒`);
+}
+
+function addDetailToCart() {
+  const product = PRODUCTS.find(p => p.id === currentDetailId);
+  if (!product) return;
+  if (!selectedSize) {
+    showToast('Please select a size first', true);
+    return;
+  }
+  const cart = getCart();
+  const existing = cart.find(i => i.id === currentDetailId && i.size === selectedSize);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({ id: currentDetailId, size: selectedSize, qty: 1 });
+  }
+  setCart(cart);
+  updateCartBadge();
+  showToast(`${product.name} (Size ${selectedSize}) added to cart! 🛒`);
+}
+
+function removeFromCart(productId, size) {
+  let cart = getCart().filter(i => !(i.id === productId && i.size === size));
+  setCart(cart);
+  renderCart();
+  updateCartBadge();
+}
+
+function changeQty(productId, size, delta) {
+  const cart = getCart();
+  const item = cart.find(i => i.id === productId && i.size === size);
+  if (!item) return;
+  item.qty = Math.max(1, item.qty + delta);
+  setCart(cart);
+  renderCart();
+  updateCartBadge();
+}
+
+function updateCartBadge() {
+  const cart = getCart();
+  const total = cart.reduce((s, i) => s + i.qty, 0);
+  const badge = document.getElementById('cart-badge');
+  badge.textContent = total;
+  badge.style.display = total > 0 ? 'flex' : 'none';
+}
+
+// ===== AUTH FUNCTIONS =====
+function handleLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  const password = document.getElementById('login-password').value;
+  const errorEl = document.getElementById('login-error');
+
+  if (!email || !password) {
+    showError(errorEl, 'Please fill in all fields.');
+    return;
+  }
+
+  const users = getUsers();
+  const user = users.find(u => u.email === email && u.password === password);
+
+  if (!user) {
+    showError(errorEl, 'Incorrect email or password. Please try again.');
+    document.getElementById('login-email').classList.add('error');
+    document.getElementById('login-password').classList.add('error');
+    return;
+  }
+
+  localStorage.setItem('stryde_user', JSON.stringify({ name: user.name, email: user.email }));
+  renderNavAuth();
+  navigate('home');
+  showToast(`Welcome back, ${user.name}! 👋`);
+}
+
+function handleRegister() {
+  const name = document.getElementById('reg-name').value.trim();
+  const email = document.getElementById('reg-email').value.trim();
+  const password = document.getElementById('reg-password').value;
+  const confirm = document.getElementById('reg-confirm').value;
+  const errorEl = document.getElementById('register-error');
+  const successEl = document.getElementById('register-success');
+
+  errorEl.classList.remove('show');
+  successEl.classList.remove('show');
+
+  if (!name || !email || !password || !confirm) {
+    showError(errorEl, 'Please fill in all fields.'); return;
+  }
+  if (!email.includes('@')) {
+    showError(errorEl, 'Please enter a valid email address.'); return;
+  }
+  if (password.length < 6) {
+    showError(errorEl, 'Password must be at least 6 characters.'); return;
+  }
+  if (password !== confirm) {
+    showError(errorEl, 'Passwords do not match.'); return;
+  }
+
+  const users = getUsers();
+  if (users.find(u => u.email === email)) {
+    showError(errorEl, 'An account with this email already exists.'); return;
+  }
+
+  users.push({ name, email, password });
+  localStorage.setItem('stryde_users', JSON.stringify(users));
+
+  successEl.textContent = 'Account created! Redirecting to login...';
+  successEl.classList.add('show');
+
+  setTimeout(() => navigate('login'), 1500);
+}
+
+function handleLogout() {
+  localStorage.removeItem('stryde_user');
+  renderNavAuth();
+  navigate('home');
+  showToast('Logged out successfully.');
+}
+
+function showError(el, msg) {
+  el.textContent = msg;
+  el.classList.add('show');
+}
+
+// ===== RENDER FUNCTIONS =====
+function renderNavAuth() {
+  const user = getUser();
+  const area = document.getElementById('nav-auth-area');
+  const mobileLink = document.getElementById('mobile-auth-link');
+
+  if (user) {
+    area.innerHTML = `
+      <span style="font-size:13px;color:var(--mid);font-weight:500;">Hi, ${user.name.split(' ')[0]}</span>
+      <button class="btn-logout" onclick="handleLogout()">Logout</button>
+    `;
+    if (mobileLink) { mobileLink.textContent = `Logout (${user.name.split(' ')[0]})`; mobileLink.onclick = () => { handleLogout(); closeMobileMenu(); }; }
+  } else {
+    area.innerHTML = `
+      <button class="btn-nav" onclick="navigate('login')">Login</button>
+      <button class="btn-nav primary" onclick="navigate('register')">Register</button>
+    `;
+    if (mobileLink) { mobileLink.textContent = 'Login / Register'; mobileLink.onclick = () => { navigate('login'); closeMobileMenu(); }; }
+  }
+}
+
+function renderStars(rating) {
+  const full = Math.floor(rating);
+  const half = rating % 1 >= 0.5;
+  let s = '';
+  for (let i = 0; i < full; i++) s += '<i class="fas fa-star"></i>';
+  if (half) s += '<i class="fas fa-star-half-alt"></i>';
+  for (let i = full + (half ? 1 : 0); i < 5; i++) s += '<i class="far fa-star"></i>';
+  return s;
+}
+
+function productCardHTML(p) {
+  const badgeHTML = p.badge
+    ? `<div class="product-badge badge-${p.badge}">${p.badge === 'new' ? 'New' : p.badge === 'sale' ? 'Sale' : 'Hot'}</div>`
+    : '';
+  const oldPriceHTML = p.oldPrice ? `<span class="product-price-old">$${p.oldPrice}</span>` : '';
+  return `
+    <div class="product-card" onclick="openDetail(${p.id})">
+      <div class="product-img-wrap">
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+        ${badgeHTML}
+        <button class="product-wishlist" onclick="event.stopPropagation();showToast('Added to wishlist ❤️')"><i class="fas fa-heart"></i></button>
+      </div>
+      <div class="product-info">
+        <div class="product-category">${p.category}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-rating">
+          <div class="stars">${renderStars(p.rating)}</div>
+          <div class="rating-count">${p.rating} (${p.reviews})</div>
+        </div>
+        <div class="product-footer">
+          <div><span class="product-price">$${p.price}</span>${oldPriceHTML}</div>
+          <button class="btn-add-cart" onclick="event.stopPropagation();addToCart(${p.id})">
+            <i class="fas fa-plus"></i> Add
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderFeatured() {
+  const featured = PRODUCTS.slice(0, 6);
+  document.getElementById('featured-grid').innerHTML = featured.map(productCardHTML).join('');
+}
+
+function renderShop() {
+  let products = currentFilter === 'All' ? PRODUCTS : PRODUCTS.filter(p => p.category === currentFilter);
+  const sort = document.getElementById('sort-select').value;
+  if (sort === 'price-asc') products = [...products].sort((a, b) => a.price - b.price);
+  else if (sort === 'price-desc') products = [...products].sort((a, b) => b.price - a.price);
+  else if (sort === 'rating') products = [...products].sort((a, b) => b.rating - a.rating);
+
+  document.getElementById('shop-results').textContent = `Showing ${products.length} product${products.length !== 1 ? 's' : ''}`;
+  document.getElementById('shop-grid').innerHTML = products.map(productCardHTML).join('');
+}
+
+function setFilter(filter, btn) {
+  currentFilter = filter;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderShop();
+}
+
+function filterAndNavigate(cat) {
+  currentFilter = cat;
+  navigate('shop');
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    b.classList.toggle('active', b.textContent.includes(cat));
+  });
+  renderShop();
+}
+
+function openDetail(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  currentDetailId = id;
+  selectedSize = null;
+
+  document.getElementById('detail-cat').textContent = p.category;
+  document.getElementById('detail-name').textContent = p.name;
+  document.getElementById('detail-stars').innerHTML = renderStars(p.rating);
+  document.getElementById('detail-rating-count').textContent = `${p.rating} (${p.reviews} reviews)`;
+  document.getElementById('detail-price').textContent = `$${p.price}`;
+  document.getElementById('detail-price-old').textContent = p.oldPrice ? `$${p.oldPrice}` : '';
+  document.getElementById('detail-desc').textContent = p.desc;
+  document.getElementById('detail-main-img').src = p.imgs[0];
+
+  // Thumbnails
+  document.getElementById('detail-thumbs').innerHTML = p.imgs.map((img, i) =>
+    `<img src="${img}" class="thumb ${i === 0 ? 'active' : ''}" onclick="switchThumb(this,'${img}')" alt="thumb">`
+  ).join('');
+
+  // Sizes
+  document.getElementById('sizes-grid').innerHTML = p.sizes.map(s => {
+    const unavail = p.unavailableSizes.includes(s);
+    return `<button class="size-btn ${unavail ? 'unavailable' : ''}" onclick="${unavail ? '' : `selectSize(this, ${s})`}" ${unavail ? 'disabled' : ''}>${s}</button>`;
+  }).join('');
+
+  // Related
+  const related = PRODUCTS.filter(x => x.category === p.category && x.id !== id).slice(0, 4);
+  document.getElementById('related-grid').innerHTML = related.map(productCardHTML).join('');
+
+  navigate('detail');
+  window.scrollTo(0, 0);
+}
+
+function switchThumb(el, src) {
+  document.getElementById('detail-main-img').src = src;
+  document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function selectSize(btn, size) {
+  document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  selectedSize = size;
+}
+
+function renderCart() {
+  const cart = getCart();
+  const container = document.getElementById('cart-container');
+
+  if (cart.length === 0) {
+    container.innerHTML = `
+      <div class="cart-empty">
+        <div class="cart-empty-icon"><i class="fas fa-shopping-bag"></i></div>
+        <h3>Your cart is empty</h3>
+        <p>Add some shoes to get started</p>
+        <button class="btn btn-primary" onclick="navigate('shop')">Shop Now <i class="fas fa-arrow-right"></i></button>
+      </div>
+    `;
+    return;
+  }
+
+  let subtotal = 0;
+  const itemsHTML = cart.map(item => {
+    const p = PRODUCTS.find(x => x.id === item.id);
+    if (!p) return '';
+    const lineTotal = p.price * item.qty;
+    subtotal += lineTotal;
+    return `
+      <div class="cart-item">
+        <img class="cart-item-img" src="${p.img}" alt="${p.name}" onclick="openDetail(${p.id})" style="cursor:pointer">
+        <div class="cart-item-info">
+          <div class="cart-item-name">${p.name}</div>
+          <div class="cart-item-meta">Size: ${item.size} &nbsp;·&nbsp; Category: ${p.category}</div>
+          <div class="cart-item-bottom">
+            <div class="qty-control">
+              <button class="qty-btn" onclick="changeQty(${item.id},'${item.size}',-1)">−</button>
+              <input class="qty-val" value="${item.qty}" readonly>
+              <button class="qty-btn" onclick="changeQty(${item.id},'${item.size}',1)">+</button>
+            </div>
+            <div class="cart-item-price">$${lineTotal}</div>
+            <button class="btn-remove" onclick="removeFromCart(${item.id},'${item.size}')" title="Remove"><i class="fas fa-trash"></i></button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  const shipping = subtotal > 100 ? 0 : 9.99;
+  const tax = +(subtotal * 0.08).toFixed(2);
+  const total = +(subtotal + shipping + tax).toFixed(2);
+
+  container.innerHTML = `
+    <div>
+      <div class="cart-title">Your Cart <span style="color:var(--mid);font-size:28px;">(${cart.reduce((s,i)=>s+i.qty,0)})</span></div>
+      ${itemsHTML}
+    </div>
+    <div>
+      <div class="order-summary">
+        <div class="summary-title">Order Summary</div>
+        <div class="summary-row"><span>Subtotal</span><span>$${subtotal.toFixed(2)}</span></div>
+        <div class="summary-row"><span>Shipping</span><span>${shipping === 0 ? '<span style="color:var(--accent)">Free</span>' : '$' + shipping.toFixed(2)}</span></div>
+        <div class="summary-row"><span>Tax (8%)</span><span>$${tax}</span></div>
+        <div class="summary-row total"><span>Total</span><span>$${total}</span></div>
+        <div class="promo-input-wrap">
+          <input class="promo-input" placeholder="Promo code" id="promo-input">
+          <button class="btn btn-dark" style="padding:10px 16px;font-size:13px;" onclick="applyPromo()">Apply</button>
+        </div>
+        ${shipping > 0 ? `<p style="font-size:12px;color:var(--mid);margin-bottom:16px;">Add $${(100-subtotal).toFixed(2)} more for free shipping</p>` : '<p style="font-size:12px;color:var(--accent);margin-bottom:16px;">✓ You qualify for free shipping!</p>'}
+        <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="handleCheckout()">
+          Checkout <i class="fas fa-lock"></i>
+        </button>
+        <button class="btn btn-dark" style="width:100%;justify-content:center;margin-top:10px;" onclick="navigate('shop')">
+          Continue Shopping
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function applyPromo() {
+  const val = document.getElementById('promo-input').value.trim().toUpperCase();
+  if (val === 'STRYDE10') showToast('Promo code applied! 10% off 🎉');
+  else showToast('Invalid promo code', true);
+}
+
+function handleCheckout() {
+  const user = getUser();
+  if (!user) {
+    showToast('Please login to checkout', true);
+    setTimeout(() => navigate('login'), 1200);
+    return;
+  }
+  setCart([]);
+  updateCartBadge();
+  const container = document.getElementById('cart-container');
+  container.innerHTML = `
+    <div class="checkout-success" style="grid-column:1/-1">
+      <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+      <div class="success-title">Order Placed!</div>
+      <p class="success-sub">Thanks ${user.name.split(' ')[0]}! Your order has been confirmed. You'll receive a confirmation email shortly.</p>
+      <button class="btn btn-primary" onclick="navigate('home')">Back to Home <i class="fas fa-home"></i></button>
+    </div>
+  `;
+}
+
+// ===== NAVIGATION =====
+function navigate(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const el = document.getElementById(`page-${page}`);
+  if (el) el.classList.add('active');
+
+  // Active nav
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  if (page === 'home') document.getElementById('nav-home')?.classList.add('active');
+  if (page === 'shop') document.getElementById('nav-shop')?.classList.add('active');
+
+  // Render content
+  if (page === 'shop') renderShop();
+  if (page === 'cart') renderCart();
+
+  // Clear auth errors
+  if (page === 'login') {
+    document.getElementById('login-error').classList.remove('show');
+    document.querySelectorAll('#page-login .form-input').forEach(i => i.classList.remove('error'));
+    document.getElementById('login-email').value = '';
+    document.getElementById('login-password').value = '';
+  }
+  if (page === 'register') {
+    document.getElementById('register-error').classList.remove('show');
+    document.getElementById('register-success').classList.remove('show');
+    document.querySelectorAll('#page-register .form-input').forEach(i => { i.value = ''; i.classList.remove('error'); });
+  }
+
+  window.scrollTo(0, 0);
+}
+
+// ===== TOAST =====
+function showToast(message, isError = false) {
+  const container = document.getElementById('toast-container');
+  const toast = document.createElement('div');
+  toast.className = `toast ${isError ? 'error' : ''}`;
+  toast.innerHTML = `<i class="fas ${isError ? 'fa-exclamation-circle' : 'fa-check-circle'}" style="color:${isError ? 'var(--red)' : 'var(--accent)'}"></i> ${message}`;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.classList.add('out');
+    setTimeout(() => toast.remove(), 350);
+  }, 3000);
+}
+
+// ===== MOBILE MENU =====
+function toggleMobileMenu() {
+  mobileMenuOpen = !mobileMenuOpen;
+  document.getElementById('mobile-menu').classList.toggle('open', mobileMenuOpen);
+}
+function closeMobileMenu() {
+  mobileMenuOpen = false;
+  document.getElementById('mobile-menu').classList.remove('open');
+}
+
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded', () => {
+  renderFeatured();
+  renderNavAuth();
+  updateCartBadge();
+});
+
+// Enter key for auth forms
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    const activePage = document.querySelector('.page.active')?.id;
+    if (activePage === 'page-login') handleLogin();
+    if (activePage === 'page-register') handleRegister();
+  }
+});
+</script>
+</body>
+</html>
